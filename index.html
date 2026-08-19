@@ -1,0 +1,1386 @@
+<title>パーソナルCFO 事前シート</title>
+<style>
+:root{
+  --ground:#F5F9F8;
+  --surface:#FFFFFF;
+  --surface-2:#FBFDFC;
+  --ink:#0E2A2B;
+  --ink-2:#4F6E6C;
+  --ink-3:#7C9694;
+  --line:#DCE8E6;
+  --line-soft:#EBF2F1;
+  --teal:#0D9488;
+  --teal-deep:#0B6E66;
+  --teal-soft:#E4F2F0;
+  --brass:#A97C3F;
+  --shadow:0 1px 2px rgba(14,42,43,.04), 0 8px 24px -16px rgba(14,42,43,.18);
+  --radius:12px;
+  --maxw:760px;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --ground:#0A1516;
+    --surface:#101F1F;
+    --surface-2:#0D1B1B;
+    --ink:#E9F2EF;
+    --ink-2:#9BB6B3;
+    --ink-3:#6F8A88;
+    --line:#22393A;
+    --line-soft:#1A2E2E;
+    --teal:#3FC0B4;
+    --teal-deep:#6BD5CA;
+    --teal-soft:#12312F;
+    --brass:#C99B5E;
+    --shadow:0 1px 2px rgba(0,0,0,.3), 0 8px 24px -16px rgba(0,0,0,.6);
+  }
+}
+:root[data-theme="dark"]{
+  --ground:#0A1516;
+  --surface:#101F1F;
+  --surface-2:#0D1B1B;
+  --ink:#E9F2EF;
+  --ink-2:#9BB6B3;
+  --ink-3:#6F8A88;
+  --line:#22393A;
+  --line-soft:#1A2E2E;
+  --teal:#3FC0B4;
+  --teal-deep:#6BD5CA;
+  --teal-soft:#12312F;
+  --brass:#C99B5E;
+  --shadow:0 1px 2px rgba(0,0,0,.3), 0 8px 24px -16px rgba(0,0,0,.6);
+}
+
+*{box-sizing:border-box;}
+body{
+  margin:0;
+  background:var(--ground);
+  color:var(--ink);
+  font-family:-apple-system,BlinkMacSystemFont,"Hiragino Sans","Hiragino Kaku Gothic ProN","Yu Gothic","Noto Sans JP",sans-serif;
+  font-size:16px;
+  line-height:1.85;
+  -webkit-font-smoothing:antialiased;
+  font-feature-settings:"palt" 1;
+}
+.mincho{font-family:"Hiragino Mincho ProN","Yu Mincho",YuMincho,"Noto Serif JP",serif;}
+
+/* ---------- progress rail ---------- */
+.rail{
+  position:sticky;top:0;z-index:40;
+  background:color-mix(in srgb, var(--ground) 88%, transparent);
+  backdrop-filter:saturate(1.4) blur(10px);
+  border-bottom:1px solid var(--line-soft);
+}
+.rail-in{
+  max-width:var(--maxw);margin:0 auto;padding:10px 20px 12px;
+  display:flex;align-items:center;gap:14px;
+}
+.rail-label{
+  font-size:12px;letter-spacing:.09em;color:var(--ink-2);white-space:nowrap;
+  font-variant-numeric:tabular-nums;
+}
+.rail-label b{color:var(--teal);font-size:14px;font-weight:700;}
+.bar{flex:1;height:4px;border-radius:99px;background:var(--line);overflow:hidden;}
+.bar>i{display:block;height:100%;width:0%;background:var(--teal);border-radius:99px;transition:width .35s cubic-bezier(.4,0,.2,1);}
+.saved{
+  font-size:11.5px;color:var(--ink-3);white-space:nowrap;
+  opacity:0;transition:opacity .4s;
+}
+.saved.on{opacity:1;}
+
+/* ---------- shell ---------- */
+.wrap{max-width:var(--maxw);margin:0 auto;padding:0 20px 140px;}
+
+/* ---------- hero ---------- */
+.hero{padding:56px 0 40px;}
+.mark{display:block;margin-bottom:26px;}
+.eyebrow{
+  display:inline-flex;align-items:center;gap:9px;
+  font-size:12.5px;font-weight:700;letter-spacing:.12em;color:var(--teal);
+  margin:0 0 14px;
+}
+.eyebrow::before{content:"";width:22px;height:1.5px;background:var(--teal);}
+h1{
+  font-size:clamp(28px,5.4vw,40px);
+  line-height:1.42;letter-spacing:.01em;font-weight:600;
+  margin:0 0 22px;text-wrap:balance;
+}
+.lede{color:var(--ink-2);font-size:15.5px;margin:0 0 26px;max-width:62ch;}
+.meta{
+  display:flex;flex-wrap:wrap;gap:8px;
+}
+.tag{
+  font-size:12.5px;color:var(--ink-2);
+  border:1px solid var(--line);border-radius:99px;
+  padding:5px 13px;background:var(--surface);
+}
+
+/* ---------- section card ---------- */
+.card{
+  background:var(--surface);
+  border:1px solid var(--line);
+  border-radius:var(--radius);
+  box-shadow:var(--shadow);
+  padding:30px 28px 32px;
+  margin-bottom:18px;
+}
+.card-head{
+  display:flex;align-items:baseline;gap:12px;
+  padding-bottom:18px;margin-bottom:26px;
+  border-bottom:1px solid var(--line-soft);
+}
+.step{
+  font-size:11.5px;font-weight:700;letter-spacing:.1em;color:var(--teal);
+  font-variant-numeric:tabular-nums;white-space:nowrap;
+  padding-top:4px;
+}
+.card-head h2{
+  font-size:20px;font-weight:600;line-height:1.5;margin:0;letter-spacing:.01em;
+}
+.card-head p{font-size:13px;color:var(--ink-3);margin:4px 0 0;}
+
+.fields{display:flex;flex-direction:column;gap:26px;}
+.field{display:flex;flex-direction:column;gap:9px;}
+.field.hidden{display:none;}
+.q{font-size:15px;font-weight:600;line-height:1.6;margin:0;display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;}
+.opt{
+  font-size:10.5px;font-weight:600;letter-spacing:.06em;
+  color:var(--brass);border:1px solid currentColor;border-radius:4px;
+  padding:1px 5px;line-height:1.5;flex:none;
+}
+.hint{font-size:13px;color:var(--ink-3);margin:-3px 0 0;line-height:1.7;}
+
+/* ---------- inputs ---------- */
+input[type=text],input[type=number],input[type=date],input[type=email],select,textarea{
+  width:100%;
+  font:inherit;font-size:15px;
+  color:var(--ink);
+  background:var(--surface-2);
+  border:1px solid var(--line);
+  border-radius:9px;
+  padding:11px 13px;
+  transition:border-color .18s, box-shadow .18s, background .18s;
+  font-variant-numeric:tabular-nums;
+}
+textarea{min-height:96px;resize:vertical;line-height:1.8;}
+select{appearance:none;background-image:none;padding-right:34px;}
+.sel{position:relative;}
+.sel::after{
+  content:"";position:absolute;right:14px;top:50%;
+  width:7px;height:7px;margin-top:-5px;
+  border-right:1.5px solid var(--ink-3);border-bottom:1.5px solid var(--ink-3);
+  transform:rotate(45deg);pointer-events:none;
+}
+input::placeholder,textarea::placeholder{color:var(--ink-3);opacity:.7;}
+input:focus,select:focus,textarea:focus{
+  outline:none;border-color:var(--teal);
+  box-shadow:0 0 0 3px color-mix(in srgb, var(--teal) 18%, transparent);
+  background:var(--surface);
+}
+
+.unit{display:flex;align-items:center;gap:9px;}
+.unit input{flex:1;min-width:0;}
+.unit span{font-size:13.5px;color:var(--ink-2);white-space:nowrap;flex:none;}
+
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px 18px;}
+@media (max-width:560px){.grid2{grid-template-columns:1fr;}}
+.sub{font-size:13px;font-weight:600;color:var(--ink-2);margin:0 0 7px;}
+
+/* ---------- chips ---------- */
+.chips{display:flex;flex-wrap:wrap;gap:8px;}
+.chip{position:relative;display:inline-flex;cursor:pointer;}
+.chip input{position:absolute;opacity:0;width:0;height:0;}
+.chip span{
+  display:inline-block;
+  font-size:14px;line-height:1.5;
+  padding:8px 15px;
+  border:1px solid var(--line);
+  border-radius:99px;
+  background:var(--surface-2);
+  color:var(--ink-2);
+  transition:all .16s;
+  user-select:none;
+}
+.chip:hover span{border-color:var(--teal);color:var(--ink);}
+.chip input:checked + span{
+  background:var(--teal-soft);
+  border-color:var(--teal);
+  color:var(--teal-deep);
+  font-weight:600;
+}
+.chip input:focus-visible + span{
+  box-shadow:0 0 0 3px color-mix(in srgb, var(--teal) 22%, transparent);
+}
+
+/* nested / conditional block */
+.nest{
+  border-left:2px solid color-mix(in srgb, var(--teal) 30%, transparent);
+  padding-left:18px;
+  display:flex;flex-direction:column;gap:22px;
+}
+.nest.hidden{display:none;}
+
+.kid{
+  border:1px solid var(--line-soft);
+  border-radius:10px;
+  padding:16px 18px 18px;
+  background:var(--surface-2);
+  display:flex;flex-direction:column;gap:14px;
+}
+.kid.hidden{display:none;}
+.kid h4{margin:0;font-size:13px;font-weight:700;color:var(--teal-deep);letter-spacing:.04em;}
+
+/* ---------- closing ---------- */
+.closing{
+  border:1px solid var(--line);
+  border-radius:var(--radius);
+  background:var(--surface);
+  box-shadow:var(--shadow);
+  padding:30px 28px;
+  margin-top:26px;
+}
+.closing h3{font-size:19px;font-weight:600;margin:0 0 12px;}
+.closing p{font-size:14.5px;color:var(--ink-2);margin:0 0 20px;}
+.actions{display:flex;flex-wrap:wrap;gap:10px;}
+button{
+  font:inherit;font-size:15px;font-weight:600;
+  border-radius:9px;padding:12px 22px;
+  cursor:pointer;border:1px solid transparent;
+  transition:all .16s;
+}
+button:focus-visible{outline:2px solid var(--teal);outline-offset:2px;}
+.btn-primary{background:var(--teal);color:#fff;border-color:var(--teal);}
+.btn-primary:hover{background:var(--teal-deep);border-color:var(--teal-deep);}
+:root[data-theme="dark"] .btn-primary,
+.btn-primary{color:#fff;}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .btn-primary{color:#06201E;}}
+:root[data-theme="dark"] .btn-primary{color:#06201E;}
+.btn-ghost{background:var(--surface-2);color:var(--ink-2);border-color:var(--line);}
+.btn-ghost:hover{border-color:var(--teal);color:var(--teal-deep);}
+.note{font-size:12.5px;color:var(--ink-3);margin:16px 0 0;line-height:1.75;}
+
+.done{
+  border:1px solid var(--teal);
+  background:var(--teal-soft);
+  border-radius:var(--radius);
+  padding:26px 24px;
+  display:none;
+}
+.done.on{display:block;}
+.done h3{margin:0 0 10px;font-size:19px;font-weight:600;color:var(--teal-deep);}
+.done p{margin:0;font-size:14.5px;color:var(--ink-2);}
+.sending{opacity:.55;pointer-events:none;}
+
+/* ---------- output modal ---------- */
+.sheet-out{
+  position:fixed;inset:0;z-index:60;
+  background:rgba(8,24,25,.5);
+  backdrop-filter:blur(3px);
+  display:none;align-items:center;justify-content:center;padding:20px;
+}
+.sheet-out.on{display:flex;}
+.out-box{
+  background:var(--surface);border:1px solid var(--line);
+  border-radius:14px;box-shadow:0 24px 64px -20px rgba(0,0,0,.4);
+  width:100%;max-width:620px;max-height:86vh;
+  display:flex;flex-direction:column;overflow:hidden;
+}
+.out-head{padding:22px 24px 16px;border-bottom:1px solid var(--line-soft);}
+.out-head h3{margin:0 0 6px;font-size:18px;font-weight:600;}
+.out-head p{margin:0;font-size:13px;color:var(--ink-3);line-height:1.7;}
+.out-body{padding:18px 24px;overflow:auto;flex:1;}
+.out-body textarea{
+  min-height:300px;font-size:13px;line-height:1.75;
+  font-family:ui-monospace,SFMono-Regular,Menlo,"Hiragino Sans",monospace;
+}
+.out-foot{padding:16px 24px 22px;border-top:1px solid var(--line-soft);display:flex;gap:10px;flex-wrap:wrap;}
+
+/* ---------- footer ---------- */
+.foot{
+  text-align:center;font-size:12.5px;color:var(--ink-3);
+  padding:34px 0 0;line-height:1.9;
+}
+
+/* ---------- print ---------- */
+@media print{
+  body{background:#fff;color:#000;font-size:11pt;line-height:1.7;}
+  .rail,.actions,.sheet-out,.no-print{display:none !important;}
+  .wrap{max-width:none;padding:0;}
+  .card{box-shadow:none;border:1px solid #bbb;break-inside:avoid;page-break-inside:avoid;margin-bottom:12px;padding:16px;}
+  .hero{padding:0 0 16px;}
+  .hidden{display:block !important;}
+  .nest.hidden{display:flex !important;}
+  .kid.hidden{display:flex !important;}
+  input,select,textarea{border:none;border-bottom:1px solid #999;border-radius:0;background:transparent;}
+}
+
+@media (max-width:480px){
+  .card{padding:24px 18px 26px;}
+  .card-head{flex-wrap:wrap;gap:4px 12px;}
+  .step{width:100%;padding-top:0;}
+  .closing{padding:24px 18px;}
+  .hero{padding:40px 0 32px;}
+  .actions button{flex:1 1 100%;}
+}
+
+@media (prefers-reduced-motion: reduce){
+  *{transition:none !important;animation:none !important;}
+}
+</style>
+
+<div class="rail">
+  <div class="rail-in">
+    <span class="rail-label">記入 <b id="pct">0</b>%</span>
+    <span class="bar"><i id="barfill"></i></span>
+    <span class="saved" id="saved">この端末に自動保存しました</span>
+  </div>
+</div>
+
+<div class="wrap">
+
+  <header class="hero">
+    <svg class="mark" width="46" height="46" viewBox="0 0 46 46" fill="none" aria-hidden="true">
+      <circle cx="23" cy="23" r="21" stroke="var(--teal)" stroke-width="1.4" opacity=".45"/>
+      <circle cx="23" cy="23" r="15" stroke="var(--teal)" stroke-width="1.4" opacity=".2"/>
+      <path d="M23 5v4M23 37v4M5 23h4M37 23h4" stroke="var(--teal)" stroke-width="1.4" stroke-linecap="round" opacity=".55"/>
+      <path d="M31 15 20.5 20.5 15 31l10.5-5.5L31 15Z" fill="var(--brass)"/>
+      <circle cx="23" cy="23" r="2.2" fill="var(--surface)" stroke="var(--teal)" stroke-width="1.4"/>
+    </svg>
+
+    <p class="eyebrow">パーソナルCFO 事前シート</p>
+    <h1 class="mincho">お金の話をはじめる前に、<br>いまの地図を描かせてください。</h1>
+    <p class="lede">
+      面談では、これからのお金の流れをその場でシミュレーションします。<br>
+      その材料になるのが、このシートです。<br>
+      正確でなくて構いません。<br>
+      だいたいの数字と、わかる範囲だけで大丈夫です。
+    </p>
+    <div class="meta">
+      <span class="tag">記入の目安 10〜15分</span>
+      <span class="tag">わからない項目は空欄のままでOK</span>
+      <span class="tag" id="storeTag">入力内容はこの端末にだけ保存されます</span>
+    </div>
+  </header>
+
+  <form id="sheet" autocomplete="off">
+
+  <!-- ===== 1 ===== -->
+  <section class="card" data-title="1. はじめに">
+    <div class="card-head">
+      <span class="step">STEP 01</span>
+      <div>
+        <h2 class="mincho">はじめに</h2>
+        <p>あなたのことと、いま気になっていることを教えてください</p>
+      </div>
+    </div>
+    <div class="fields">
+
+      <div class="field" data-label="お名前">
+        <p class="q"><label for="f_name">お名前</label></p>
+        <p class="hint">ニックネームでも大丈夫です</p>
+        <input type="text" id="f_name" name="f_name" placeholder="例）森川">
+      </div>
+
+      <div class="grid2">
+        <div class="field" data-label="生年月日">
+          <p class="q"><label for="f_birth">生年月日</label></p>
+          <input type="date" id="f_birth" name="f_birth">
+        </div>
+        <div class="field" data-label="お住まいの都道府県">
+          <p class="q"><label for="f_pref">お住まいの都道府県</label></p>
+          <input type="text" id="f_pref" name="f_pref" placeholder="例）神奈川県">
+        </div>
+      </div>
+
+      <div class="field" data-label="性別">
+        <p class="q">性別</p>
+        <div class="chips">
+          <label class="chip"><input type="radio" name="f_sex" value="男性"><span>男性</span></label>
+          <label class="chip"><input type="radio" name="f_sex" value="女性"><span>女性</span></label>
+          <label class="chip"><input type="radio" name="f_sex" value="回答しない"><span>回答しない</span></label>
+        </div>
+      </div>
+
+      <div class="field" data-label="いま気になっている暮らしのこと">
+        <p class="q">いま気になっているのは、どのあたりですか（いくつでも）</p>
+        <p class="hint">暮らしのこと</p>
+        <div class="chips">
+          <label class="chip"><input type="checkbox" name="f_topic_life" value="毎月の家計"><span>毎月の家計</span></label>
+          <label class="chip"><input type="checkbox" name="f_topic_life" value="教育費"><span>教育費</span></label>
+          <label class="chip"><input type="checkbox" name="f_topic_life" value="住まい・住宅ローン"><span>住まい・住宅ローン</span></label>
+          <label class="chip"><input type="checkbox" name="f_topic_life" value="老後のお金"><span>老後のお金</span></label>
+          <label class="chip"><input type="checkbox" name="f_topic_life" value="NISAなどの資産運用"><span>NISAなどの資産運用</span></label>
+          <label class="chip"><input type="checkbox" name="f_topic_life" value="働き方が変わる予定"><span>働き方が変わる予定</span></label>
+          <label class="chip"><input type="checkbox" name="f_topic_life" value="親のこと・実家のこと"><span>親のこと・実家のこと</span></label>
+          <label class="chip"><input type="checkbox" name="f_topic_life" value="まだ言葉にできていない"><span>まだ言葉にできていない</span></label>
+        </div>
+      </div>
+
+      <div class="field" data-label="いま気になっているもしものこと">
+        <p class="q">もしものときのことでは、どうでしょう（いくつでも）</p>
+        <p class="hint">当日いっしょに整理していく4つのテーマです</p>
+        <div class="chips">
+          <label class="chip"><input type="checkbox" name="f_topic_risk" value="働けなくなったときの収入"><span>働けなくなったときの収入</span></label>
+          <label class="chip"><input type="checkbox" name="f_topic_risk" value="みらいのお金をふやすこと"><span>みらいのお金をふやすこと</span></label>
+          <label class="chip"><input type="checkbox" name="f_topic_risk" value="家族にお金をのこすこと"><span>家族にお金をのこすこと</span></label>
+          <label class="chip"><input type="checkbox" name="f_topic_risk" value="病気やケガ、介護の費用"><span>病気やケガ、介護の費用</span></label>
+          <label class="chip"><input type="checkbox" name="f_topic_risk" value="いまのところ特にない"><span>いまのところ特にない</span></label>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ===== 2 ===== -->
+  <section class="card" data-title="2. ご家族">
+    <div class="card-head">
+      <span class="step">STEP 02</span>
+      <div>
+        <h2 class="mincho">ご家族</h2>
+        <p>シミュレーションの土台になる、いちばん大事な情報です</p>
+      </div>
+    </div>
+    <div class="fields">
+
+      <div class="field" data-label="ご家族の構成">
+        <p class="q">ご家族の構成</p>
+        <div class="chips">
+          <label class="chip"><input type="radio" name="f_family" value="おひとり"><span>おひとり</span></label>
+          <label class="chip"><input type="radio" name="f_family" value="ご夫婦・パートナーと二人"><span>ご夫婦・パートナーと二人</span></label>
+          <label class="chip"><input type="radio" name="f_family" value="ご夫婦・パートナーとお子さま"><span>ご夫婦・パートナーとお子さま</span></label>
+          <label class="chip"><input type="radio" name="f_family" value="おひとりでお子さまと"><span>おひとりでお子さまと</span></label>
+          <label class="chip"><input type="radio" name="f_family" value="その他"><span>その他</span></label>
+        </div>
+      </div>
+
+      <div class="nest hidden" id="partnerNest">
+        <div class="grid2">
+          <div class="field" data-label="パートナーの生年月日">
+            <p class="q"><label for="f_p_birth">パートナーの生年月日</label></p>
+            <input type="date" id="f_p_birth" name="f_p_birth">
+          </div>
+          <div class="field" data-label="パートナーの働き方">
+            <p class="q"><label for="f_p_work">パートナーの働き方</label></p>
+            <div class="sel">
+              <select id="f_p_work" name="f_p_work">
+                <option value="">選んでください</option>
+                <option>会社員・公務員</option>
+                <option>パート・アルバイト</option>
+                <option>自営業・フリーランス</option>
+                <option>会社経営</option>
+                <option>いまは働いていない</option>
+                <option>その他</option>
+              </select>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="nest hidden" id="kidsNest">
+        <div class="field" data-label="お子さまの人数">
+          <p class="q"><label for="f_kids">お子さまの人数</label></p>
+          <div class="sel">
+            <select id="f_kids" name="f_kids">
+              <option value="">選んでください</option>
+              <option value="1人">1人</option>
+              <option value="2人">2人</option>
+              <option value="3人">3人</option>
+              <option value="4人">4人</option>
+              <option value="5人以上">5人以上</option>
+            </select>
+          </div>
+        </div>
+        <div id="kidRows" style="display:flex;flex-direction:column;gap:12px;"></div>
+        <div class="field" data-label="これからお子さまを考えているか">
+          <p class="q">これからお子さまを考えていますか<span class="opt">任意</span></p>
+          <div class="chips">
+            <label class="chip"><input type="radio" name="f_kids_plan" value="考えている"><span>考えている</span></label>
+            <label class="chip"><input type="radio" name="f_kids_plan" value="いまのところ考えていない"><span>いまのところ考えていない</span></label>
+            <label class="chip"><input type="radio" name="f_kids_plan" value="まだわからない"><span>まだわからない</span></label>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ===== 3 ===== -->
+  <section class="card" data-title="3. お仕事と収入">
+    <div class="card-head">
+      <span class="step">STEP 03</span>
+      <div>
+        <h2 class="mincho">お仕事と収入</h2>
+        <p>手取りではなく、額面（源泉徴収票の支払金額）でお願いします</p>
+      </div>
+    </div>
+    <div class="fields">
+
+      <div class="field" data-label="ご職業">
+        <p class="q">ご職業</p>
+        <div class="chips">
+          <label class="chip"><input type="radio" name="f_job" value="会社員"><span>会社員</span></label>
+          <label class="chip"><input type="radio" name="f_job" value="公務員"><span>公務員</span></label>
+          <label class="chip"><input type="radio" name="f_job" value="自営業・フリーランス"><span>自営業・フリーランス</span></label>
+          <label class="chip"><input type="radio" name="f_job" value="会社経営"><span>会社経営</span></label>
+          <label class="chip"><input type="radio" name="f_job" value="パート・アルバイト"><span>パート・アルバイト</span></label>
+          <label class="chip"><input type="radio" name="f_job" value="専業主婦・専業主夫"><span>専業主婦・専業主夫</span></label>
+          <label class="chip"><input type="radio" name="f_job" value="その他"><span>その他</span></label>
+        </div>
+      </div>
+
+      <div class="field" data-label="加入している公的年金">
+        <p class="q">加入している公的年金</p>
+        <p class="hint">会社員・公務員は厚生年金、自営業・フリーランスは国民年金であることが多いです</p>
+        <div class="chips">
+          <label class="chip"><input type="radio" name="f_pension_type" value="厚生年金"><span>厚生年金</span></label>
+          <label class="chip"><input type="radio" name="f_pension_type" value="国民年金"><span>国民年金</span></label>
+          <label class="chip"><input type="radio" name="f_pension_type" value="共済"><span>共済</span></label>
+          <label class="chip"><input type="radio" name="f_pension_type" value="わからない"><span>わからない</span></label>
+        </div>
+      </div>
+
+      <div class="grid2">
+        <div class="field" data-label="ご自身の年収（額面）" data-unit="万円">
+          <p class="q"><label for="f_income">ご自身の年収（額面）</label></p>
+          <div class="unit"><input type="number" id="f_income" name="f_income" inputmode="numeric" placeholder="例）520"><span>万円</span></div>
+        </div>
+        <div class="field" data-label="平均月収（額面）" data-unit="万円">
+          <p class="q"><label for="f_income_m">平均月収（額面）</label><span class="opt">任意</span></p>
+          <div class="unit"><input type="number" id="f_income_m" name="f_income_m" inputmode="numeric" placeholder="例）36"><span>万円</span></div>
+        </div>
+      </div>
+
+      <div class="field" data-label="これからの収入のイメージ">
+        <p class="q">これからの収入のイメージ</p>
+        <div class="chips">
+          <label class="chip"><input type="radio" name="f_income_trend" value="少しずつ増えそう"><span>少しずつ増えそう</span></label>
+          <label class="chip"><input type="radio" name="f_income_trend" value="だいたい横ばい"><span>だいたい横ばい</span></label>
+          <label class="chip"><input type="radio" name="f_income_trend" value="減りそう"><span>減りそう</span></label>
+          <label class="chip"><input type="radio" name="f_income_trend" value="大きく変わる予定がある"><span>大きく変わる予定がある</span></label>
+          <label class="chip"><input type="radio" name="f_income_trend" value="わからない"><span>わからない</span></label>
+        </div>
+      </div>
+
+      <div class="grid2">
+        <div class="field" data-label="何歳まで働くイメージか" data-unit="歳まで">
+          <p class="q"><label for="f_retire_age">何歳まで働くイメージですか</label></p>
+          <div class="unit"><input type="number" id="f_retire_age" name="f_retire_age" inputmode="numeric" placeholder="例）65"><span>歳まで</span></div>
+        </div>
+        <div class="field" data-label="退職金の見込み" data-unit="万円">
+          <p class="q"><label for="f_taishoku">退職金の見込み</label></p>
+          <div class="unit"><input type="number" id="f_taishoku" name="f_taishoku" inputmode="numeric" placeholder="例）1200"><span>万円</span></div>
+          <p class="hint">ない場合は 0、わからない場合は空欄のままで大丈夫です</p>
+        </div>
+      </div>
+
+      <div class="nest hidden" id="partnerIncomeNest">
+        <div class="grid2">
+          <div class="field" data-label="パートナーの年収（額面）" data-unit="万円">
+            <p class="q"><label for="f_p_income">パートナーの年収（額面）</label></p>
+            <div class="unit"><input type="number" id="f_p_income" name="f_p_income" inputmode="numeric" placeholder="例）180"><span>万円</span></div>
+          </div>
+          <div class="field" data-label="パートナーのこれからの働き方">
+            <p class="q"><label for="f_p_plan">パートナーのこれからの働き方</label></p>
+            <div class="sel">
+              <select id="f_p_plan" name="f_p_plan">
+                <option value="">選んでください</option>
+                <option>いまのまま続ける</option>
+                <option>これから増やす予定</option>
+                <option>これから減らす予定</option>
+                <option>働きはじめる予定</option>
+                <option>まだ決めていない</option>
+              </select>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ===== 4 ===== -->
+  <section class="card" data-title="4. 毎月出ていくお金">
+    <div class="card-head">
+      <span class="step">STEP 04</span>
+      <div>
+        <h2 class="mincho">毎月出ていくお金</h2>
+        <p>家計簿がなくても大丈夫です。ざっくりの感覚で構いません</p>
+      </div>
+    </div>
+    <div class="fields">
+
+      <div class="field" data-label="生活費（住まいの費用を除く月額）" data-unit="万円／月">
+        <p class="q"><label for="f_living">生活費（住まいの費用を除いた月の合計）</label></p>
+        <p class="hint">食費・光熱費・通信・日用品・交際費・お小遣いなど</p>
+        <div class="unit"><input type="number" id="f_living" name="f_living" inputmode="numeric" placeholder="例）22"><span>万円／月</span></div>
+      </div>
+
+      <div class="field" data-label="お住まい">
+        <p class="q">お住まい</p>
+        <div class="chips">
+          <label class="chip"><input type="radio" name="f_housing" value="賃貸"><span>賃貸</span></label>
+          <label class="chip"><input type="radio" name="f_housing" value="持ち家（ローン返済中）"><span>持ち家（ローン返済中）</span></label>
+          <label class="chip"><input type="radio" name="f_housing" value="持ち家（返済済み）"><span>持ち家（返済済み）</span></label>
+          <label class="chip"><input type="radio" name="f_housing" value="実家・社宅など"><span>実家・社宅など</span></label>
+        </div>
+      </div>
+
+      <div class="nest hidden" id="rentNest">
+        <div class="field" data-label="家賃＋管理費（月額）" data-unit="万円／月">
+          <p class="q"><label for="f_rent">家賃＋管理費（月額）</label></p>
+          <div class="unit"><input type="number" id="f_rent" name="f_rent" inputmode="numeric" placeholder="例）11"><span>万円／月</span></div>
+        </div>
+      </div>
+
+      <div class="nest hidden" id="loanNest">
+        <div class="grid2">
+          <div class="field" data-label="毎月の返済額" data-unit="万円／月">
+            <p class="q"><label for="f_loan_m">毎月の返済額</label></p>
+            <div class="unit"><input type="number" id="f_loan_m" name="f_loan_m" inputmode="decimal" placeholder="例）10.5"><span>万円／月</span></div>
+          </div>
+          <div class="field" data-label="ローンの残高" data-unit="万円">
+            <p class="q"><label for="f_loan_bal">ローンの残高</label></p>
+            <div class="unit"><input type="number" id="f_loan_bal" name="f_loan_bal" inputmode="numeric" placeholder="例）2800"><span>万円</span></div>
+          </div>
+          <div class="field" data-label="金利" data-unit="％">
+            <p class="q"><label for="f_loan_rate">金利</label><span class="opt">任意</span></p>
+            <div class="unit"><input type="number" id="f_loan_rate" name="f_loan_rate" inputmode="decimal" step="0.001" placeholder="例）0.475"><span>％</span></div>
+          </div>
+          <div class="field" data-label="完済予定の年" data-unit="年">
+            <p class="q"><label for="f_loan_end">完済予定の年</label></p>
+            <div class="unit"><input type="number" id="f_loan_end" name="f_loan_end" inputmode="numeric" placeholder="例）2053"><span>年</span></div>
+          </div>
+        </div>
+        <div class="field" data-label="金利のタイプ">
+          <p class="q">金利のタイプ<span class="opt">任意</span></p>
+          <div class="chips">
+            <label class="chip"><input type="radio" name="f_loan_type" value="変動"><span>変動</span></label>
+            <label class="chip"><input type="radio" name="f_loan_type" value="固定"><span>固定</span></label>
+            <label class="chip"><input type="radio" name="f_loan_type" value="固定期間選択"><span>固定期間選択</span></label>
+            <label class="chip"><input type="radio" name="f_loan_type" value="わからない"><span>わからない</span></label>
+          </div>
+        </div>
+        <div class="field" data-label="ボーナス返済">
+          <p class="q">ボーナス返済<span class="opt">任意</span></p>
+          <div class="chips">
+            <label class="chip"><input type="radio" name="f_bonus" value="なし"><span>なし</span></label>
+            <label class="chip"><input type="radio" name="f_bonus" value="あり"><span>あり</span></label>
+          </div>
+        </div>
+      </div>
+
+      <div class="field" data-label="万一への備えにかけている月額" data-unit="円／月">
+        <p class="q"><label for="f_kotei">万一への備えに、毎月かけている金額</label></p>
+        <p class="hint">世帯の合計で、ざっくりで大丈夫です。金額がわからなければ空欄のままで構いません</p>
+        <div class="unit"><input type="number" id="f_kotei" name="f_kotei" inputmode="numeric" placeholder="例）28000"><span>円／月</span></div>
+      </div>
+
+      <div class="field" data-label="備えの内容">
+        <p class="q">その備えの中身（わかる範囲でいくつでも）<span class="opt">任意</span></p>
+        <div class="chips">
+          <label class="chip"><input type="checkbox" name="f_kotei_kind" value="万一のとき"><span>万一のとき</span></label>
+          <label class="chip"><input type="checkbox" name="f_kotei_kind" value="入院・手術"><span>入院・手術</span></label>
+          <label class="chip"><input type="checkbox" name="f_kotei_kind" value="がん"><span>がん</span></label>
+          <label class="chip"><input type="checkbox" name="f_kotei_kind" value="働けなくなったとき"><span>働けなくなったとき</span></label>
+          <label class="chip"><input type="checkbox" name="f_kotei_kind" value="介護"><span>介護</span></label>
+          <label class="chip"><input type="checkbox" name="f_kotei_kind" value="教育資金の積立"><span>教育資金の積立</span></label>
+          <label class="chip"><input type="checkbox" name="f_kotei_kind" value="老後資金の積立"><span>老後資金の積立</span></label>
+          <label class="chip"><input type="checkbox" name="f_kotei_kind" value="中身はよくわからない"><span>中身はよくわからない</span></label>
+        </div>
+      </div>
+
+      <div class="field" data-label="毎月の貯蓄・積立額" data-unit="万円／月">
+        <p class="q"><label for="f_tsumitate">毎月、貯蓄や積立にまわしている金額</label></p>
+        <div class="unit"><input type="number" id="f_tsumitate" name="f_tsumitate" inputmode="decimal" placeholder="例）5"><span>万円／月</span></div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ===== 5 ===== -->
+  <section class="card" data-title="5. これからの予定">
+    <div class="card-head">
+      <span class="step">STEP 05</span>
+      <div>
+        <h2 class="mincho">これからの予定</h2>
+        <p>まとまったお金が動くタイミングを、先に置いておきます</p>
+      </div>
+    </div>
+    <div class="fields">
+
+      <div class="nest hidden" id="eduNest">
+        <div class="field" data-label="お子さまの進路のイメージ（小中高）">
+          <p class="q">お子さまの進路のイメージ（小・中・高）</p>
+          <div class="chips">
+            <label class="chip"><input type="radio" name="f_edu" value="すべて公立"><span>すべて公立</span></label>
+            <label class="chip"><input type="radio" name="f_edu" value="高校から私立"><span>高校から私立</span></label>
+            <label class="chip"><input type="radio" name="f_edu" value="中学から私立"><span>中学から私立</span></label>
+            <label class="chip"><input type="radio" name="f_edu" value="小学校から私立"><span>小学校から私立</span></label>
+            <label class="chip"><input type="radio" name="f_edu" value="まだ決めていない"><span>まだ決めていない</span></label>
+          </div>
+        </div>
+        <div class="field" data-label="大学のイメージ">
+          <p class="q">大学のイメージ</p>
+          <div class="chips">
+            <label class="chip"><input type="radio" name="f_uni" value="国公立"><span>国公立</span></label>
+            <label class="chip"><input type="radio" name="f_uni" value="私立文系"><span>私立文系</span></label>
+            <label class="chip"><input type="radio" name="f_uni" value="私立理系"><span>私立理系</span></label>
+            <label class="chip"><input type="radio" name="f_uni" value="医歯薬系"><span>医歯薬系</span></label>
+            <label class="chip"><input type="radio" name="f_uni" value="進学は考えていない"><span>進学は考えていない</span></label>
+            <label class="chip"><input type="radio" name="f_uni" value="まだ決めていない"><span>まだ決めていない</span></label>
+          </div>
+        </div>
+        <div class="field" data-label="大学の住まい">
+          <p class="q">大学のときの住まい</p>
+          <div class="chips">
+            <label class="chip"><input type="radio" name="f_uni_live" value="自宅から通う"><span>自宅から通う</span></label>
+            <label class="chip"><input type="radio" name="f_uni_live" value="ひとり暮らし"><span>ひとり暮らし</span></label>
+            <label class="chip"><input type="radio" name="f_uni_live" value="まだ決めていない"><span>まだ決めていない</span></label>
+          </div>
+        </div>
+      </div>
+
+      <div class="field" data-label="住まいの予定">
+        <p class="q">住まいの予定</p>
+        <div class="chips">
+          <label class="chip"><input type="radio" name="f_home_plan" value="いまのまま"><span>いまのまま</span></label>
+          <label class="chip"><input type="radio" name="f_home_plan" value="購入を考えている"><span>購入を考えている</span></label>
+          <label class="chip"><input type="radio" name="f_home_plan" value="買い替えを考えている"><span>買い替えを考えている</span></label>
+          <label class="chip"><input type="radio" name="f_home_plan" value="リフォームを考えている"><span>リフォームを考えている</span></label>
+        </div>
+      </div>
+
+      <div class="nest hidden" id="homePlanNest">
+        <div class="grid2">
+          <div class="field" data-label="住まいの予定の時期">
+            <p class="q"><label for="f_home_when">その時期</label></p>
+            <input type="text" id="f_home_when" name="f_home_when" placeholder="例）3年後くらい">
+          </div>
+          <div class="field" data-label="住まいの予算" data-unit="万円">
+            <p class="q"><label for="f_home_budget">だいたいの予算</label></p>
+            <div class="unit"><input type="number" id="f_home_budget" name="f_home_budget" inputmode="numeric" placeholder="例）4500"><span>万円</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="field" data-label="車">
+        <p class="q">車</p>
+        <div class="chips">
+          <label class="chip"><input type="radio" name="f_car" value="持っていない"><span>持っていない</span></label>
+          <label class="chip"><input type="radio" name="f_car" value="1台"><span>1台</span></label>
+          <label class="chip"><input type="radio" name="f_car" value="2台以上"><span>2台以上</span></label>
+        </div>
+      </div>
+
+      <div class="nest hidden" id="carNest">
+        <div class="grid2">
+          <div class="field" data-label="車の買い替えの間隔" data-unit="年ごと">
+            <p class="q"><label for="f_car_cycle">買い替えの間隔</label></p>
+            <div class="unit"><input type="number" id="f_car_cycle" name="f_car_cycle" inputmode="numeric" placeholder="例）10"><span>年ごと</span></div>
+          </div>
+          <div class="field" data-label="車1台あたりの予算" data-unit="万円">
+            <p class="q"><label for="f_car_budget">1台あたりの予算</label></p>
+            <div class="unit"><input type="number" id="f_car_budget" name="f_car_budget" inputmode="numeric" placeholder="例）250"><span>万円</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="field" data-label="そのほか予定しているまとまった支出">
+        <p class="q">そのほか、まとまったお金が動きそうな予定（いくつでも）</p>
+        <div class="chips">
+          <label class="chip"><input type="checkbox" name="f_events" value="旅行"><span>旅行</span></label>
+          <label class="chip"><input type="checkbox" name="f_events" value="結婚"><span>結婚</span></label>
+          <label class="chip"><input type="checkbox" name="f_events" value="出産"><span>出産</span></label>
+          <label class="chip"><input type="checkbox" name="f_events" value="独立・開業"><span>独立・開業</span></label>
+          <label class="chip"><input type="checkbox" name="f_events" value="住まいの修繕"><span>住まいの修繕</span></label>
+          <label class="chip"><input type="checkbox" name="f_events" value="親のこと・実家のこと"><span>親のこと・実家のこと</span></label>
+          <label class="chip"><input type="checkbox" name="f_events" value="いまのところ特にない"><span>いまのところ特にない</span></label>
+        </div>
+      </div>
+
+      <div class="field" data-label="その予定の時期と金額">
+        <p class="q"><label for="f_events_detail">その予定について、時期や金額がわかれば</label><span class="opt">任意</span></p>
+        <textarea id="f_events_detail" name="f_events_detail" placeholder="例）5年後に実家の建て替えで300万円くらい"></textarea>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ===== 6 ===== -->
+  <section class="card" data-title="6. いまある資産と借入">
+    <div class="card-head">
+      <span class="step">STEP 06</span>
+      <div>
+        <h2 class="mincho">いまある資産と借入</h2>
+        <p>ここが埋まると、シミュレーションの精度がぐっと上がります</p>
+      </div>
+    </div>
+    <div class="fields">
+
+      <div class="grid2">
+        <div class="field" data-label="すぐ使えるお金" data-unit="万円">
+          <p class="q"><label for="f_cash">すぐ使えるお金</label></p>
+          <p class="hint">普通預金・定期預金など</p>
+          <div class="unit"><input type="number" id="f_cash" name="f_cash" inputmode="numeric" placeholder="例）450"><span>万円</span></div>
+        </div>
+        <div class="field" data-label="ふやす目的のお金" data-unit="万円">
+          <p class="q"><label for="f_invest">ふやす目的のお金</label></p>
+          <p class="hint">NISA・iDeCo・投資信託・株・企業型DCなどの合計</p>
+          <div class="unit"><input type="number" id="f_invest" name="f_invest" inputmode="numeric" placeholder="例）320"><span>万円</span></div>
+        </div>
+      </div>
+
+      <div class="field" data-label="ふやす目的の毎月の積立額" data-unit="円／月">
+        <p class="q"><label for="f_invest_m">そのうち、毎月積み立てている金額</label></p>
+        <div class="unit"><input type="number" id="f_invest_m" name="f_invest_m" inputmode="numeric" placeholder="例）50000"><span>円／月</span></div>
+      </div>
+
+      <div class="field" data-label="使っている制度">
+        <p class="q">使っている制度（いくつでも）<span class="opt">任意</span></p>
+        <div class="chips">
+          <label class="chip"><input type="checkbox" name="f_seido" value="新NISA"><span>新NISA</span></label>
+          <label class="chip"><input type="checkbox" name="f_seido" value="iDeCo"><span>iDeCo</span></label>
+          <label class="chip"><input type="checkbox" name="f_seido" value="企業型DC"><span>企業型DC</span></label>
+          <label class="chip"><input type="checkbox" name="f_seido" value="財形貯蓄"><span>財形貯蓄</span></label>
+          <label class="chip"><input type="checkbox" name="f_seido" value="社内預金"><span>社内預金</span></label>
+          <label class="chip"><input type="checkbox" name="f_seido" value="持株会"><span>持株会</span></label>
+          <label class="chip"><input type="checkbox" name="f_seido" value="使っていない"><span>使っていない</span></label>
+        </div>
+      </div>
+
+      <div class="grid2">
+        <div class="field" data-label="住まい以外の借入" data-unit="万円">
+          <p class="q"><label for="f_debt">住まい以外の借入</label></p>
+          <p class="hint">車・教育・カード・奨学金など</p>
+          <div class="unit"><input type="number" id="f_debt" name="f_debt" inputmode="numeric" placeholder="例）120"><span>万円</span></div>
+        </div>
+        <div class="field" data-label="借入の内訳">
+          <p class="q"><label for="f_debt_note">その内訳</label><span class="opt">任意</span></p>
+          <input type="text" id="f_debt_note" name="f_debt_note" placeholder="例）奨学金 残り120万円">
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ===== 7 ===== -->
+  <section class="card" data-title="7. これからの暮らし">
+    <div class="card-head">
+      <span class="step">STEP 07</span>
+      <div>
+        <h2 class="mincho">これからの暮らし</h2>
+        <p>お仕事を離れたあとを、少しだけ具体的にしておきます</p>
+      </div>
+    </div>
+    <div class="fields">
+
+      <div class="field" data-label="退職後に必要な生活費" data-unit="万円／月">
+        <p class="q"><label for="f_after">お仕事を離れたあと、月にいくらあれば安心ですか</label></p>
+        <p class="hint">目安として、ゆとりある老後の生活費は夫婦で月37.9万円という調査があります（生命保険文化センター 2022年）</p>
+        <div class="unit"><input type="number" id="f_after" name="f_after" inputmode="decimal" placeholder="例）30"><span>万円／月</span></div>
+      </div>
+
+      <div class="field" data-label="年金の見込み">
+        <p class="q">年金の見込み額</p>
+        <p class="hint">ねんきん定期便やねんきんネットの数字があれば</p>
+        <div class="chips">
+          <label class="chip"><input type="radio" name="f_nenkin" value="数字がわかる"><span>数字がわかる</span></label>
+          <label class="chip"><input type="radio" name="f_nenkin" value="手元にない"><span>手元にない</span></label>
+          <label class="chip"><input type="radio" name="f_nenkin" value="見たことがない"><span>見たことがない</span></label>
+        </div>
+      </div>
+
+      <div class="nest hidden" id="nenkinNest">
+        <div class="grid2">
+          <div class="field" data-label="ご自身の年金見込み額" data-unit="万円／年">
+            <p class="q"><label for="f_nenkin_self">ご自身の見込み額</label></p>
+            <div class="unit"><input type="number" id="f_nenkin_self" name="f_nenkin_self" inputmode="numeric" placeholder="例）180"><span>万円／年</span></div>
+          </div>
+          <div class="field" data-label="パートナーの年金見込み額" data-unit="万円／年">
+            <p class="q"><label for="f_nenkin_p">パートナーの見込み額</label><span class="opt">任意</span></p>
+            <div class="unit"><input type="number" id="f_nenkin_p" name="f_nenkin_p" inputmode="numeric" placeholder="例）90"><span>万円／年</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="field" data-label="退職後にやってみたいこと">
+        <p class="q"><label for="f_dream">お仕事を離れたら、やってみたいこと</label></p>
+        <p class="hint">ここが、計画のいちばん最初にくる部分です</p>
+        <textarea id="f_dream" name="f_dream" placeholder="例）夫婦で年に一度、長めの旅行に行きたい"></textarea>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ===== 8 ===== -->
+  <section class="card" data-title="8. 最後に">
+    <div class="card-head">
+      <span class="step">STEP 08</span>
+      <div>
+        <h2 class="mincho">最後に</h2>
+        <p>当日の進め方にかかわる部分です</p>
+      </div>
+    </div>
+    <div class="fields">
+
+      <div class="field" data-label="シミュレーションの前提">
+        <p class="q">シミュレーションの前提（物価の上がり方や、運用の利回り）</p>
+        <div class="chips">
+          <label class="chip"><input type="radio" name="f_assume" value="おまかせ"><span>おまかせ</span></label>
+          <label class="chip"><input type="radio" name="f_assume" value="希望がある"><span>希望がある</span></label>
+        </div>
+      </div>
+
+      <div class="nest hidden" id="assumeNest">
+        <div class="grid2">
+          <div class="field" data-label="物価上昇率の希望" data-unit="％">
+            <p class="q"><label for="f_infl">物価の上がり方</label></p>
+            <div class="unit"><input type="number" id="f_infl" name="f_infl" inputmode="decimal" step="0.1" placeholder="例）1.5"><span>％</span></div>
+          </div>
+          <div class="field" data-label="運用利回りの希望" data-unit="％">
+            <p class="q"><label for="f_ret">運用の利回り</label></p>
+            <div class="unit"><input type="number" id="f_ret" name="f_ret" inputmode="decimal" step="0.1" placeholder="例）3.0"><span>％</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="field" data-label="聞いてみたいこと・気になっていること">
+        <p class="q"><label for="f_free">聞いてみたいこと、気になっていること</label></p>
+        <p class="hint">まとまっていなくて大丈夫です</p>
+        <textarea id="f_free" name="f_free" placeholder="例）このままの貯め方で、子どもが大学に行くころに足りるのかが知りたい"></textarea>
+      </div>
+
+      <div class="grid2">
+        <div class="field" data-label="ご連絡先">
+          <p class="q"><label for="f_contact">ご連絡先</label></p>
+          <p class="hint">メールアドレス、またはLINEのお名前</p>
+          <input type="text" id="f_contact" name="f_contact" placeholder="例）morikawa@example.com">
+        </div>
+        <div class="field" data-label="面談のご希望">
+          <p class="q"><label for="f_when">面談のご希望</label></p>
+          <p class="hint">候補を3つほどいただけると助かります</p>
+          <input type="text" id="f_when" name="f_when" placeholder="例）平日20時以降／土曜午前">
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  </form>
+
+  <div class="closing no-print">
+    <h3 class="mincho">記入おつかれさまでした</h3>
+    <p>
+      ボタンを押すと、記入いただいた内容が文章の形にまとまります。<br>
+      そのままコピーして、LINEかメールで送ってください。
+    </p>
+    <div class="actions" id="actions">
+      <button type="button" class="btn-primary" id="btnSend" style="display:none;">送信する</button>
+      <button type="button" class="btn-primary" id="btnMake">回答をまとめる</button>
+      <button type="button" class="btn-ghost" id="btnPrint">印刷・PDFで保存</button>
+      <button type="button" class="btn-ghost" id="btnClear">入力をすべて消す</button>
+    </div>
+    <div class="done" id="donePanel">
+      <h3 class="mincho">送信できました</h3>
+      <p>ご記入ありがとうございます。<br>いただいた内容を拝見して、こちらからご連絡します。</p>
+    </div>
+    <p class="note" id="storeNote">
+      入力した内容は、お使いの端末のブラウザにだけ保存されます。<br>
+      送信ボタンを押すまで、どこにも送られません。<br>
+      同じ端末・同じブラウザで開けば、途中から続きを書けます。
+    </p>
+  </div>
+
+  <p class="foot">
+    パーソナルCFO 事前シート<br>
+    ご記入いただいた内容をもとに、面談でこれからのお金の流れを一緒に見ていきます
+  </p>
+</div>
+
+<div class="sheet-out" id="outModal" role="dialog" aria-modal="true" aria-labelledby="outTitle">
+  <div class="out-box">
+    <div class="out-head">
+      <h3 id="outTitle" class="mincho">まとまりました</h3>
+      <p>下の文章をコピーして、LINEかメールで送ってください</p>
+    </div>
+    <div class="out-body">
+      <textarea id="outText" readonly></textarea>
+    </div>
+    <div class="out-foot">
+      <button type="button" class="btn-primary" id="btnCopy">コピーする</button>
+      <button type="button" class="btn-ghost" id="btnSave" style="display:none;">テキストで保存</button>
+      <button type="button" class="btn-ghost" id="btnClose">閉じる</button>
+    </div>
+  </div>
+</div>
+
+<script>
+(function(){
+  "use strict";
+  var KEY = "pcfo-sheet-v1";
+  var form = document.getElementById("sheet");
+
+  /* ---------- 子どもの入力欄を用意する ---------- */
+  var kidRows = document.getElementById("kidRows");
+  for (var i = 1; i <= 5; i++) {
+    var d = document.createElement("div");
+    d.className = "kid hidden";
+    d.dataset.kid = String(i);
+    d.innerHTML =
+      '<h4>お子さま ' + i + '人目</h4>' +
+      '<div class="grid2">' +
+        '<div class="field" data-label="お子さま' + i + '人目 お名前">' +
+          '<p class="q"><label for="f_kid' + i + '_name">お名前</label></p>' +
+          '<input type="text" id="f_kid' + i + '_name" name="f_kid' + i + '_name" placeholder="ニックネームでOK">' +
+        '</div>' +
+        '<div class="field" data-label="お子さま' + i + '人目 生年月日">' +
+          '<p class="q"><label for="f_kid' + i + '_birth">生年月日</label></p>' +
+          '<input type="date" id="f_kid' + i + '_birth" name="f_kid' + i + '_birth">' +
+        '</div>' +
+      '</div>';
+    kidRows.appendChild(d);
+  }
+
+  /* ---------- 表示の出しわけ ---------- */
+  function val(name){
+    var el = form.querySelector('input[name="' + name + '"]:checked');
+    return el ? el.value : "";
+  }
+  function show(el, on){
+    if (!el) return;
+    el.classList.toggle("hidden", !on);
+  }
+
+  function applyRules(){
+    var fam = val("f_family");
+    var hasPartner = (fam === "ご夫婦・パートナーと二人" || fam === "ご夫婦・パートナーとお子さま");
+    var hasKids    = (fam === "ご夫婦・パートナーとお子さま" || fam === "おひとりでお子さまと");
+
+    show(document.getElementById("partnerNest"), hasPartner);
+    show(document.getElementById("partnerIncomeNest"), hasPartner);
+    show(document.getElementById("kidsNest"), hasKids);
+    show(document.getElementById("eduNest"), hasKids);
+
+    var n = document.getElementById("f_kids").value;
+    var count = n === "5人以上" ? 5 : (parseInt(n, 10) || 0);
+    var rows = kidRows.querySelectorAll(".kid");
+    for (var k = 0; k < rows.length; k++) {
+      rows[k].classList.toggle("hidden", !(hasKids && (k + 1) <= count));
+    }
+
+    var h = val("f_housing");
+    show(document.getElementById("rentNest"), h === "賃貸");
+    show(document.getElementById("loanNest"), h === "持ち家（ローン返済中）");
+
+    var hp = val("f_home_plan");
+    show(document.getElementById("homePlanNest"), hp !== "" && hp !== "いまのまま");
+
+    var car = val("f_car");
+    show(document.getElementById("carNest"), car === "1台" || car === "2台以上");
+
+    show(document.getElementById("nenkinNest"), val("f_nenkin") === "数字がわかる");
+    show(document.getElementById("assumeNest"), val("f_assume") === "希望がある");
+  }
+
+  /* ---------- 保存と復元 ---------- */
+  var savedTag = document.getElementById("saved");
+  var savedTimer = null;
+  var canStore = (function(){
+    try {
+      localStorage.setItem("__pcfo_t", "1");
+      localStorage.removeItem("__pcfo_t");
+      return true;
+    } catch (e) { return false; }
+  })();
+
+  function collect(){
+    var data = {};
+    var els = form.querySelectorAll("input, select, textarea");
+    for (var i = 0; i < els.length; i++) {
+      var el = els[i];
+      if (!el.name) continue;
+      if (el.type === "checkbox") {
+        if (!data[el.name]) data[el.name] = [];
+        if (el.checked) data[el.name].push(el.value);
+      } else if (el.type === "radio") {
+        if (el.checked) data[el.name] = el.value;
+      } else if (el.value !== "") {
+        data[el.name] = el.value;
+      }
+    }
+    return data;
+  }
+
+  function save(){
+    if (!canStore) return;
+    try {
+      localStorage.setItem(KEY, JSON.stringify(collect()));
+      savedTag.classList.add("on");
+      clearTimeout(savedTimer);
+      savedTimer = setTimeout(function(){ savedTag.classList.remove("on"); }, 1800);
+    } catch (e) {}
+  }
+
+  function restore(){
+    var raw;
+    try { raw = localStorage.getItem(KEY); } catch (e) { return; }
+    if (!raw) return;
+    var data;
+    try { data = JSON.parse(raw); } catch (e) { return; }
+    var els = form.querySelectorAll("input, select, textarea");
+    for (var i = 0; i < els.length; i++) {
+      var el = els[i];
+      if (!el.name || !(el.name in data)) continue;
+      var v = data[el.name];
+      if (el.type === "checkbox") {
+        el.checked = Array.isArray(v) && v.indexOf(el.value) !== -1;
+      } else if (el.type === "radio") {
+        el.checked = (el.value === v);
+      } else {
+        el.value = v;
+      }
+    }
+  }
+
+  /* ---------- 進み具合 ---------- */
+  function visible(el){
+    return !!(el.offsetParent !== null || el.getClientRects().length);
+  }
+
+  function updateProgress(){
+    var fields = form.querySelectorAll(".field");
+    var total = 0, done = 0;
+    for (var i = 0; i < fields.length; i++) {
+      var f = fields[i];
+      if (!visible(f)) continue;
+      var opt = f.querySelector(".opt");
+      if (opt) continue;
+      total++;
+      var ctrls = f.querySelectorAll("input, select, textarea");
+      var filled = false;
+      for (var j = 0; j < ctrls.length; j++) {
+        var c = ctrls[j];
+        if (c.type === "checkbox" || c.type === "radio") {
+          if (c.checked) { filled = true; break; }
+        } else if (c.value !== "") { filled = true; break; }
+      }
+      if (filled) done++;
+    }
+    var pct = total ? Math.round(done / total * 100) : 0;
+    document.getElementById("pct").textContent = String(pct);
+    document.getElementById("barfill").style.width = pct + "%";
+  }
+
+  /* ---------- 回答をまとめる ---------- */
+  function jpDate(v){
+    var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(v);
+    if (!m) return v;
+    return m[1] + "年" + parseInt(m[2], 10) + "月" + parseInt(m[3], 10) + "日";
+  }
+
+  function fieldText(f){
+    var label = f.dataset.label || "";
+    var unit = f.dataset.unit || "";
+    var ctrls = f.querySelectorAll("input, select, textarea");
+    var picked = [];
+    var isChoice = false;
+    for (var j = 0; j < ctrls.length; j++) {
+      var c = ctrls[j];
+      if (c.type === "checkbox" || c.type === "radio") {
+        isChoice = true;
+        if (c.checked) picked.push(c.value);
+      } else if (c.value !== "") {
+        picked.push((c.type === "date" ? jpDate(c.value) : c.value) + (unit ? unit : ""));
+      }
+    }
+    if (!picked.length) return null;
+    return "・" + label + "：" + picked.join(isChoice ? "、" : " / ");
+  }
+
+  function build(){
+    var out = [];
+    out.push("パーソナルCFO 事前シート");
+    out.push("────────────────");
+    var cards = form.querySelectorAll(".card");
+    for (var i = 0; i < cards.length; i++) {
+      var card = cards[i];
+      var lines = [];
+      var fields = card.querySelectorAll(".field");
+      for (var k = 0; k < fields.length; k++) {
+        var f = fields[k];
+        if (!visible(f)) continue;
+        var t = fieldText(f);
+        if (t) lines.push(t);
+      }
+      if (lines.length) {
+        out.push("");
+        out.push("【" + card.dataset.title + "】");
+        out.push(lines.join("\n"));
+      }
+    }
+    out.push("");
+    out.push("────────────────");
+    out.push("記入日：" + new Date().toLocaleDateString("ja-JP"));
+    return out.join("\n");
+  }
+
+  /* ---------- ボタン ---------- */
+  var modal = document.getElementById("outModal");
+  var outText = document.getElementById("outText");
+  var btnCopy = document.getElementById("btnCopy");
+
+  document.getElementById("btnMake").addEventListener("click", function(){
+    outText.value = build();
+    modal.classList.add("on");
+    btnCopy.textContent = "コピーする";
+  });
+
+  document.getElementById("btnClose").addEventListener("click", function(){
+    modal.classList.remove("on");
+  });
+
+  modal.addEventListener("click", function(e){
+    if (e.target === modal) modal.classList.remove("on");
+  });
+
+  document.addEventListener("keydown", function(e){
+    if (e.key === "Escape") modal.classList.remove("on");
+  });
+
+  btnCopy.addEventListener("click", function(){
+    var done = function(){
+      btnCopy.textContent = "コピーしました";
+      setTimeout(function(){ btnCopy.textContent = "コピーする"; }, 2200);
+    };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(outText.value).then(done, function(){
+        outText.select();
+        btnCopy.textContent = "選択しました。⌘Cでコピーしてください";
+      });
+    } else {
+      outText.select();
+      try {
+        document.execCommand("copy");
+        done();
+      } catch (e) {
+        btnCopy.textContent = "選択しました。⌘Cでコピーしてください";
+      }
+    }
+  });
+
+  /* ---------- 送信 ---------- */
+  var ENDPOINT = "";  /* GASウェブアプリのURL。空のときは送信ボタンを出さない */
+
+  var btnSend = document.getElementById("btnSend");
+  var btnMake = document.getElementById("btnMake");
+
+  if (ENDPOINT) {
+    btnSend.style.display = "";
+    btnMake.className = "btn-ghost";
+    btnMake.textContent = "コピーして送る";
+  }
+
+  function payload(){
+    return {
+      submittedAt: new Date().toISOString(),
+      pct: Number(document.getElementById("pct").textContent) || 0,
+      text: build(),
+      answers: collect()
+    };
+  }
+
+  function post(body){
+    var opts = {
+      method: "POST",
+      headers: { "Content-Type": "text/plain;charset=utf-8" },
+      body: JSON.stringify(body)
+    };
+    return fetch(ENDPOINT, opts)
+      .then(function(r){ return r.json(); })
+      .then(function(j){
+        if (j && j.ok) return true;
+        throw new Error(j && j.error ? j.error : "送信できませんでした");
+      })
+      .catch(function(){
+        /* CORSで読めない場合に備えて、返事を待たない送り方をもう一度だけ試す */
+        opts.mode = "no-cors";
+        return fetch(ENDPOINT, opts).then(function(){ return true; });
+      });
+  }
+
+  btnSend.addEventListener("click", function(){
+    var name = document.getElementById("f_name").value.trim();
+    var contact = document.getElementById("f_contact").value.trim();
+    if (!name || !contact) {
+      window.alert("お名前とご連絡先だけ、先に入れていただけますか。\nほかの項目は空欄のままで大丈夫です。");
+      (name ? document.getElementById("f_contact") : document.getElementById("f_name")).focus();
+      return;
+    }
+    var acts = document.getElementById("actions");
+    acts.classList.add("sending");
+    btnSend.textContent = "送信しています";
+    post(payload()).then(function(){
+      acts.style.display = "none";
+      document.getElementById("donePanel").classList.add("on");
+      try { localStorage.removeItem(KEY); } catch (e) {}
+      document.getElementById("donePanel").scrollIntoView({ behavior: "smooth", block: "center" });
+    }).catch(function(){
+      acts.classList.remove("sending");
+      btnSend.textContent = "送信する";
+      outText.value = build();
+      modal.classList.add("on");
+      document.getElementById("outTitle").textContent = "うまく送れませんでした";
+      modal.querySelector(".out-head p").textContent =
+        "お手数ですが、下の文章をコピーして、LINEかメールで送っていただけますか。";
+    });
+  });
+
+  document.getElementById("btnPrint").addEventListener("click", function(){
+    window.print();
+  });
+
+  document.getElementById("btnClear").addEventListener("click", function(){
+    if (!window.confirm("入力した内容をすべて消します。よろしいですか？")) return;
+    form.reset();
+    try { localStorage.removeItem(KEY); } catch (e) {}
+    applyRules();
+    updateProgress();
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  });
+
+  /* ---------- テキストで保存（使える環境のときだけ） ---------- */
+  (function(){
+    if (!window.claude || typeof window.claude.use !== "function") return;
+    window.claude.use("downloads").then(function(dl){
+      if (!dl) return;
+      var btn = document.getElementById("btnSave");
+      btn.style.display = "";
+      btn.addEventListener("click", function(){
+        var name = (document.getElementById("f_name").value || "事前シート").trim();
+        dl.save({ filename: "パーソナルCFO事前シート_" + name + ".txt", data: outText.value })
+          .then(function(){ btn.textContent = "保存しました"; })
+          .catch(function(){ btn.textContent = "保存されませんでした"; });
+      });
+    }).catch(function(){});
+  })();
+
+  /* ---------- 起動 ---------- */
+  form.addEventListener("input", function(){ applyRules(); save(); updateProgress(); });
+  form.addEventListener("change", function(){ applyRules(); save(); updateProgress(); });
+
+  if (!canStore) {
+    savedTag.remove();
+    var tag = document.getElementById("storeTag");
+    if (tag) tag.textContent = "書きかけのまま閉じると消えます";
+    var note = document.getElementById("storeNote");
+    if (note) {
+      note.innerHTML = "入力した内容は、どこにも送られません。<br>" +
+        "ただし、このページを閉じると消えてしまいます。<br>" +
+        "途中で離れるときは、いったん「回答をまとめる」でコピーしておいてください。";
+    }
+  }
+
+  restore();
+  applyRules();
+  updateProgress();
+})();
+</script>
