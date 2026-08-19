@@ -547,6 +547,11 @@ button:focus-visible{outline:2px solid var(--teal);outline-offset:2px;}
           <p class="q"><label for="f_income_m">平均月収（額面）</label><span class="opt">任意</span></p>
           <div class="unit"><input type="number" id="f_income_m" name="f_income_m" inputmode="numeric" placeholder="例）36"><span>万円</span></div>
         </div>
+        <div class="field" data-label="年間ボーナス（額面）" data-unit="万円">
+          <p class="q"><label for="f_bonus_y">年間ボーナス（額面）</label><span class="opt">任意</span></p>
+          <div class="unit"><input type="number" id="f_bonus_y" name="f_bonus_y" inputmode="numeric" placeholder="例）80"><span>万円</span></div>
+          <p class="hint">ない場合は 0 で大丈夫です</p>
+        </div>
       </div>
 
       <div class="field" data-label="これからの収入のイメージ">
@@ -736,6 +741,11 @@ button:focus-visible{outline:2px solid var(--teal);outline-offset:2px;}
             <label class="chip"><input type="radio" name="f_uni_live" value="ひとり暮らし"><span>ひとり暮らし</span></label>
             <label class="chip"><input type="radio" name="f_uni_live" value="まだ決めていない"><span>まだ決めていない</span></label>
           </div>
+        </div>
+        <div class="field" data-label="塾・習い事の費用">
+          <p class="q"><label for="f_juku">塾・習い事にかけている（かけたい）金額</label><span class="opt">任意</span></p>
+          <p class="hint">お子さま全員のざっくり合計で。「長女に塾で年30万、中1〜高3」のような書き方でも大丈夫です</p>
+          <input type="text" id="f_juku" name="f_juku" placeholder="例）年30万円くらい・中学から">
         </div>
       </div>
 
