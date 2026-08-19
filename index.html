@@ -141,6 +141,7 @@ h1{
 .fields{display:flex;flex-direction:column;gap:26px;}
 .field{display:flex;flex-direction:column;gap:9px;}
 .field.hidden{display:none;}
+.grid2.hidden{display:none;}
 .q{font-size:15px;font-weight:600;line-height:1.6;margin:0;display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;}
 .opt{
   font-size:10.5px;font-weight:600;letter-spacing:.06em;
@@ -782,7 +783,15 @@ button:focus-visible{outline:2px solid var(--teal);outline-offset:2px;}
       </div>
 
       <div class="nest hidden" id="carNest">
-        <div class="grid2">
+        <div class="field" data-label="車の持ち方">
+          <p class="q">車の持ち方</p>
+          <div class="chips">
+            <label class="chip"><input type="radio" name="f_car_style" value="購入"><span>購入</span></label>
+            <label class="chip"><input type="radio" name="f_car_style" value="リース"><span>リース</span></label>
+            <label class="chip"><input type="radio" name="f_car_style" value="購入とリース両方"><span>両方</span></label>
+          </div>
+        </div>
+        <div class="grid2" id="carBuy">
           <div class="field" data-label="車の買い替えの間隔" data-unit="年ごと">
             <p class="q"><label for="f_car_cycle">買い替えの間隔</label></p>
             <div class="unit"><input type="number" id="f_car_cycle" name="f_car_cycle" inputmode="numeric" placeholder="例）10"><span>年ごと</span></div>
@@ -791,6 +800,10 @@ button:focus-visible{outline:2px solid var(--teal);outline-offset:2px;}
             <p class="q"><label for="f_car_budget">1台あたりの予算</label></p>
             <div class="unit"><input type="number" id="f_car_budget" name="f_car_budget" inputmode="numeric" placeholder="例）250"><span>万円</span></div>
           </div>
+        </div>
+        <div class="field hidden" id="carLease" data-label="リース料" data-unit="円／月">
+          <p class="q"><label for="f_car_lease">リース料（月額）</label></p>
+          <div class="unit"><input type="number" id="f_car_lease" name="f_car_lease" inputmode="numeric" placeholder="例）35000"><span>円／月</span></div>
         </div>
       </div>
 
@@ -992,6 +1005,12 @@ button:focus-visible{outline:2px solid var(--teal);outline-offset:2px;}
     <div class="done" id="donePanel">
       <h3 class="mincho">送信できました</h3>
       <p>ご記入ありがとうございます。<br>いただいた内容を拝見して、こちらからご連絡します。</p>
+      <p style="margin-top:14px;">記入した内容はこのページに残っています。<br>お手元に控えが欲しい場合は、このまま保存できます。</p>
+      <div class="actions" style="margin-top:18px;">
+        <button type="button" class="btn-ghost" id="btnPrintDone">印刷・PDFで保存</button>
+        <button type="button" class="btn-ghost" id="btnCopyDone">回答をコピー</button>
+        <button type="button" class="btn-ghost" id="btnClearDone">入力をすべて消す</button>
+      </div>
     </div>
     <p class="note" id="storeNote">
       入力した内容は、お使いの端末のブラウザにだけ保存されます。<br>
@@ -1085,7 +1104,11 @@ button:focus-visible{outline:2px solid var(--teal);outline-offset:2px;}
     show(document.getElementById("homePlanNest"), hp !== "" && hp !== "いまのまま");
 
     var car = val("f_car");
-    show(document.getElementById("carNest"), car === "1台" || car === "2台以上");
+    var carOn = (car === "1台" || car === "2台以上");
+    show(document.getElementById("carNest"), carOn);
+    var style = val("f_car_style");
+    show(document.getElementById("carBuy"), carOn && style !== "リース");
+    show(document.getElementById("carLease"), carOn && (style === "リース" || style === "購入とリース両方"));
 
     show(document.getElementById("nenkinNest"), val("f_nenkin") === "数字がわかる");
     show(document.getElementById("assumeNest"), val("f_assume") === "希望がある");
@@ -1331,7 +1354,6 @@ button:focus-visible{outline:2px solid var(--teal);outline-offset:2px;}
     post(payload()).then(function(){
       acts.style.display = "none";
       document.getElementById("donePanel").classList.add("on");
-      try { localStorage.removeItem(KEY); } catch (e) {}
       document.getElementById("donePanel").scrollIntoView({ behavior: "smooth", block: "center" });
     }).catch(function(){
       acts.classList.remove("sending");
@@ -1348,13 +1370,30 @@ button:focus-visible{outline:2px solid var(--teal);outline-offset:2px;}
     window.print();
   });
 
-  document.getElementById("btnClear").addEventListener("click", function(){
+  function clearAll(){
     if (!window.confirm("入力した内容をすべて消します。よろしいですか？")) return;
     form.reset();
     try { localStorage.removeItem(KEY); } catch (e) {}
     applyRules();
     updateProgress();
+    document.getElementById("donePanel").classList.remove("on");
+    document.getElementById("actions").style.display = "";
+    document.getElementById("actions").classList.remove("sending");
+    btnSend.textContent = "送信する";
     window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+  document.getElementById("btnClear").addEventListener("click", clearAll);
+  document.getElementById("btnClearDone").addEventListener("click", clearAll);
+
+  document.getElementById("btnPrintDone").addEventListener("click", function(){
+    window.print();
+  });
+
+  document.getElementById("btnCopyDone").addEventListener("click", function(){
+    outText.value = build();
+    document.getElementById("outTitle").textContent = "回答の控え";
+    modal.querySelector(".out-head p").textContent = "コピーして、メモアプリなどに残しておけます。";
+    modal.classList.add("on");
   });
 
   /* ---------- テキストで保存（使える環境のときだけ） ---------- */
